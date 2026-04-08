@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>dance</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(-45deg, #c94b63, #8b0015, #4b0000, #c94b63);
+    background-size: 400% 400%;
+    animation: fondo 10s ease infinite;
+    font-family:'Playfair Display', serif;
+    padding:15px;
+}
+
+@keyframes fondo{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* INTRO */
+#intro{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#2b0008;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    transition:0.8s;
+}
+
+.sobre{
+    text-align:center;
+    font-size:60px;
+    color:#ff4d6d;
+    cursor:pointer;
+    animation: latido 1.5s infinite;
+}
+
+.sobre p{
+    font-family:'Great Vibes', cursive;
+    font-size:22px;
+    margin-top:10px;
+    color:#ffd1d8;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* CARTA */
+.carta{
+    opacity:0;
+    transform:scale(0.9);
+    transition:0.8s;
+    position:relative;
+    z-index:2;
+    background: rgba(120, 20, 40, 0.85);
+    border:1px solid #9c2a3c;
+    border-radius:22px;
+    padding:25px;
+    max-width:600px;
+    width:100%;
+    margin:auto;
+    color:#ffe0e6;
+    box-shadow:0 0 35px rgba(160,0,40,0.6);
+}
+
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:45px;
+    text-align:center;
+    color:#ff4d6d;
+    margin-bottom:20px;
+    text-shadow: 0 0 10px #ff4d6d, 0 0 30px #ff0040;
+    animation: ledGlow 1.5s infinite alternate;
+}
+
+@keyframes ledGlow{
+    from{ text-shadow: 0 0 5px #ff4d6d; }
+    to{ text-shadow: 0 0 40px #ff0040; }
+}
+
+.sangre{
+    font-size:17px;
+    line-height:1.8;
+    text-align:justify;
+}
+
+.firma{
+    text-align:right;
+    margin-top:25px;
+    font-style:italic;
+    color:#ffd1d8;
+}
+
+/* VIDEO */
+.video-wrapper{
+    margin-top:25px;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+    opacity:0;
+    transform:translateY(20px);
+    transition:0.8s;
+}
+
+.video-wrapper iframe{
+    width:100%;
+    height:220px;
+    border:none;
+}
+
+/* PETALOS */
+.petalo{
+    position:fixed;
+    top:-10%;
+    width:12px;
+    height:20px;
+    background: radial-gradient(circle, #ff4d6d, #800020);
+    border-radius:0 70% 0 70%;
+    opacity:0.9;
+    animation: caer linear infinite;
+    z-index:1;
+}
+
+@keyframes caer{
+    0%{transform:translateX(0) rotate(0deg);}
+    100%{transform:translateX(70px) rotate(360deg); top:110%;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" onclick="abrirCarta()">
+    <div class="sobre">
+        💌
+        <p>Mi luna sangrienta</p>
+    </div>
+</div>
+
+<script>
+for(let i=0;i<50;i++){
+    let p=document.createElement("div");
+    p.className="petalo";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=6+Math.random()*6+"s";
+    p.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(p);
+}
+
+function abrirCarta(){
+    let intro = document.getElementById("intro");
+    if(intro){
+        intro.style.opacity="0";
+        setTimeout(()=>{
+            intro.style.display="none";
+
+            let carta=document.querySelector(".carta");
+            if(carta){
+                carta.style.opacity="1";
+                carta.style.transform="scale(1)";
+            }
+
+            let video=document.querySelector(".video-wrapper");
+            if(video){
+                setTimeout(()=>{
+                    video.style.opacity="1";
+                    video.style.transform="translateY(0)";
+                },400);
+            }
+
+        },800);
+    }
+}
+</script>
+
+<div class="carta">
+<h1>mi hermosa reina</h1>
+
+<div class="sangre">
+
+<p>
+No es deseo de poseer tu libertad,
+es el miedo profundo de perderte,
+la necesidad intensa de sentirte cerca,
+de saberte real, existente, mía en el pensamiento.
+
+Es una obsesión nacida del amor que arde demasiado,
+que vigila, que cuida, que se aferra,
+aunque a veces no sepa dónde termina el querer
+y dónde empieza el temblor y el carmesí sangriento
+de la hiperfijación,
+esa que provoca una hemorragia
+emocionalmente peligrosa en mi corazón~
+</p>
+
+<p>
+Soy el humano exacto que encajaría contigo.
+El reflejo torcido que responde
+cuando miras demasiado hondo.
+Nadie más podría ocupar ese espacio
+sin romper algo esencial.
+
+Quiero que seas mi complemento,
+no como si te faltara algo,
+pero sé —con una certeza enfermiza—
+que mi existencia podría complementar
+cualquier cosa que no tengas,
+así como la tuya completa la mía.
+
+Solo yo puedo ser tu complemento.
+Nadie más podría.
+Solo yo puedo ser un complemento perfecto.
+Y si no lo soy, debes pulirme a mi y a
+mi macabro corazón
+para convertirme en un complemento eterno.
+</p>
+
+</div>
+
+<div class="firma">— Jessy</div>
+
+<div class="video-wrapper">
+<iframe 
+src="https://www.youtube.com/embed/4ntjiI3WhOA"
+allow="encrypted-media"
+allowfullscreen>
+</iframe>
+</div>
+
+</div>
+
+</body>
+</html>
